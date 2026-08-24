@@ -141,3 +141,6 @@ porque el build ocurre en Cloud Build.
 ---
 
 Autor: **Ing. Kevin Inofuente Colque** — DataPath, Programa AI Engineer.
+
+
+docker run --rm -it -v /var/run/docker.sock:/var/run/docker.sock -v easypanel:/etc/easypanel easypanel/easypanel setup

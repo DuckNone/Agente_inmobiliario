@@ -20,6 +20,9 @@ from dotenv import load_dotenv, find_dotenv
 
 load_dotenv(find_dotenv())
 
+if os.getenv("GEMINI_API_KEY") and not os.getenv("GOOGLE_API_KEY"):
+    os.environ["GOOGLE_API_KEY"] = os.environ["GEMINI_API_KEY"]
+
 # Agregar el directorio actual al path para importar tools (portable para despliegue)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 

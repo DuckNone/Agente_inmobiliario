@@ -10,7 +10,7 @@ la búsqueda devuelve resultados vacíos o irrelevantes SIN lanzar ningún error
 El agente responde "no encontré información" sobre documentos que sí están
 indexados, y no hay traza que seguir.
 
-Requeridas en .env: QDRANT_URL, QDRANT_API_KEY, OPENAI_API_KEY
+Requeridas en .env: QDRANT_URL, QDRANT_API_KEY y GEMINI_API_KEY
 Opcional: QDRANT_COLLECTION (default: tenant_id_alpha_state)
 
 Autor: Ing. Kevin Inofuente Colque - DataPath
@@ -19,11 +19,14 @@ Autor: Ing. Kevin Inofuente Colque - DataPath
 import os
 
 from dotenv import load_dotenv, find_dotenv
-from langchain_openai import OpenAIEmbeddings
+from langchain_google_genai import GoogleGenerativeAIEmbeddings
 from langchain_qdrant import QdrantVectorStore
 from qdrant_client import QdrantClient
 
 load_dotenv(find_dotenv())
+
+if os.getenv("GEMINI_API_KEY") and not os.getenv("GOOGLE_API_KEY"):
+    os.environ["GOOGLE_API_KEY"] = os.environ["GEMINI_API_KEY"]
 
 # ============================================
 # CONFIGURACIÓN
@@ -36,7 +39,7 @@ COLLECTION_NAME = os.getenv("QDRANT_COLLECTION", "tenant_id_alpha_state")
 
 # Un solo modelo para todo el proyecto. Cambiarlo obliga a REINDEXAR: la
 # dimensión del vector es parte de la definición de la colección.
-MODELO_EMBEDDING = "text-embedding-3-small"
+MODELO_EMBEDDING = "gemini-embedding-001"
 
 if not QDRANT_URL:
     raise ValueError("❌ Falta QDRANT_URL en .env")
@@ -45,9 +48,9 @@ if not QDRANT_URL:
 # ============================================
 # FUNCIONES PÚBLICAS
 # ============================================
-def get_embedding_model() -> OpenAIEmbeddings:
+def get_embedding_model() -> GoogleGenerativeAIEmbeddings:
     """Modelo de embeddings. El mismo para ingestar y para consultar."""
-    return OpenAIEmbeddings(model=MODELO_EMBEDDING)
+    return GoogleGenerativeAIEmbeddings(model=MODELO_EMBEDDING)
 
 
 def get_client() -> QdrantClient:

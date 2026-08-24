@@ -1,10 +1,9 @@
 name: Deploy to Cloud Run
 
 env:
-  SERVICE_NAME: servicio-backend-agente-inmobiliaria-inofuente
-  PROJECT_ID: datapath-ai17-kevin-inofuente
-  DOCKER_IMAGE_URL: us-central1-docker.pkg.dev/datapath-ai17-kevin-inofuente/repositorio-backend-langchain-inmobiliaria/imagen-backend-langchain-inmobiliaria
-
+  SERVICE_NAME: servicio-backend-agente-inmobiliaria
+  PROJECT_ID: fir-crud-js-765f2
+  DOCKER_IMAGE_URL: us-central1-docker.pkg.dev/fir-crud-js-765f2/repositorio-backend-langchain-inmobiliaria/backend-inmobiliaria
 on:
   push:
     branches:
@@ -46,5 +45,4 @@ jobs:
             --image ${{ env.DOCKER_IMAGE_URL }}:latest \
             --platform managed \
             --region us-central1 \
-            --allow-unauthenticated \
-            --service-account=langchain-agente-inmobiliaria@datapath-ai17-kevin-inofuente.iam.gserviceaccount.com
+            --allow-unauthenticated

@@ -13,7 +13,7 @@
 # LANGCHAIN v1.0
 # ============================================
 langchain>=1.0.0
-langchain-openai          # Modelos OpenAI (GPT-4.1)
+langchain-google-genai    # Modelos Gemini y embeddings de Google
 langchain-community       # Tools y utilidades comunitarias
 langchain-text-splitters  # RecursiveCharacterTextSplitter y otros splitters
 
